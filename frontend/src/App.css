@@ -1,0 +1,653 @@
+/* Valentine's Day App Styles - Interactive Pages */
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600&family=Dancing+Script:wght@500;700&display=swap');
+
+/* CSS Variables */
+:root {
+  --bg-cream: #FFFAF0;
+  --surface: #FFFFFF;
+  --primary: #E11D48;
+  --primary-dark: #9F1239;
+  --text-main: #4A0404;
+  --text-muted: #885555;
+  --accent-gold: #D4AF37;
+  --success: #10B981;
+}
+
+/* Base Styles */
+* {
+  box-sizing: border-box;
+}
+
+.valentine-app {
+  min-height: 100vh;
+  background-color: var(--bg-cream);
+  font-family: 'Manrope', sans-serif;
+  color: var(--text-main);
+  overflow: hidden;
+  position: relative;
+}
+
+/* Page Base */
+.page {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 2rem;
+}
+
+/* Floating Hearts Background */
+.floating-hearts-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.bg-heart {
+  position: absolute;
+  bottom: -50px;
+}
+
+/* Progress Dots */
+.progress-dots {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.75rem;
+  z-index: 100;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(225, 29, 72, 0.2);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.dot.active {
+  background: var(--primary);
+  transform: scale(1.3);
+}
+
+.dot.completed {
+  background: var(--primary);
+}
+
+/* Welcome Page */
+.welcome-page {
+  background: var(--bg-cream);
+}
+
+.welcome-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.welcome-bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.9) saturate(1.1);
+}
+
+.welcome-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, 
+    rgba(255,250,240,0.3) 0%, 
+    rgba(255,250,240,0.5) 30%,
+    rgba(255,250,240,0.85) 70%,
+    rgba(255,250,240,1) 100%);
+}
+
+.welcome-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 2rem;
+}
+
+.welcome-sparkle {
+  color: var(--accent-gold);
+  margin-bottom: 1.5rem;
+}
+
+.welcome-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin: 0 0 1rem;
+  line-height: 1.2;
+}
+
+@media (max-width: 768px) {
+  .welcome-title {
+    font-size: 2.5rem;
+  }
+}
+
+.name-highlight {
+  color: var(--primary);
+  font-style: italic;
+}
+
+.welcome-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.5rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* Next Button Styles */
+.next-btn {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 30px rgba(225, 29, 72, 0.35);
+  font-family: 'Manrope', sans-serif;
+  margin-top: 2rem;
+}
+
+.next-btn:hover {
+  box-shadow: 0 12px 40px rgba(225, 29, 72, 0.45);
+}
+
+.pulse-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 8px 30px rgba(225, 29, 72, 0.35); }
+  50% { box-shadow: 0 8px 50px rgba(225, 29, 72, 0.55); }
+}
+
+/* Letter Page */
+.letter-page {
+  background: linear-gradient(135deg, var(--bg-cream) 0%, #FFF5F5 100%);
+}
+
+.letter-page-content {
+  text-align: center;
+  max-width: 600px;
+  width: 100%;
+  z-index: 1;
+}
+
+.page-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+  .page-heading {
+    font-size: 1.8rem;
+  }
+}
+
+/* Envelope Styles */
+.letter-envelope {
+  margin: 0 auto;
+}
+
+.envelope-front {
+  background: linear-gradient(145deg, #fff 0%, #f5e6d3 100%);
+  padding: 4rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(74, 4, 4, 0.15);
+  cursor: pointer;
+  border: 2px solid rgba(225, 29, 72, 0.1);
+}
+
+.envelope-heart {
+  margin-bottom: 1rem;
+}
+
+.envelope-label {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.3rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Letter Content */
+.letter-content {
+  width: 100%;
+}
+
+.letter-paper {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF8F0 100%);
+  padding: 2.5rem;
+  border-radius: 8px;
+  box-shadow: 
+    0 10px 40px rgba(74, 4, 4, 0.1),
+    0 2px 10px rgba(74, 4, 4, 0.05);
+  position: relative;
+  text-align: left;
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+  border-radius: 8px;
+}
+
+.letter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(225, 29, 72, 0.2);
+}
+
+.letter-heart {
+  color: var(--primary);
+}
+
+.letter-date {
+  font-family: 'Dancing Script', cursive;
+  color: var(--text-muted);
+  font-size: 1rem;
+}
+
+.letter-greeting {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--primary-dark);
+  margin-bottom: 1.2rem;
+}
+
+.letter-body {
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--text-main);
+}
+
+.letter-body p {
+  margin-bottom: 1rem;
+}
+
+.letter-signature {
+  margin-top: 1.5rem;
+  text-align: right;
+}
+
+.signature-text {
+  font-style: italic;
+  color: var(--text-muted);
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.signature-name {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--primary);
+  margin: 0;
+}
+
+/* Gallery Page */
+.gallery-page {
+  background: linear-gradient(180deg, #FFF5F5 0%, var(--bg-cream) 100%);
+}
+
+.gallery-page-content {
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+  z-index: 1;
+}
+
+.gallery-subtitle {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+}
+
+/* Photo Showcase */
+.photo-showcase {
+  margin-bottom: 2rem;
+}
+
+.showcase-polaroid {
+  background: white;
+  padding: 1rem 1rem 3rem;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  margin: 0 auto;
+  max-width: 320px;
+}
+
+.showcase-polaroid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroid-caption {
+  font-family: 'Dancing Script', cursive;
+  text-align: center;
+  color: var(--text-main);
+  font-size: 1.3rem;
+  margin-top: 0.75rem;
+}
+
+.photo-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.photo-nav-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-nav-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.photo-counter {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.gallery-actions {
+  margin-bottom: 1rem;
+}
+
+.upload-btn {
+  background: transparent;
+  color: var(--primary);
+  border: 2px dashed var(--primary);
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Manrope', sans-serif;
+}
+
+.upload-btn:hover {
+  background: rgba(225, 29, 72, 0.05);
+}
+
+.hidden-input {
+  display: none;
+}
+
+/* Proposal Page */
+.proposal-page {
+  background: radial-gradient(circle at center, #FFF5F5 0%, var(--bg-cream) 100%);
+}
+
+.proposal-page-content {
+  text-align: center;
+  z-index: 1;
+}
+
+.big-heart {
+  color: var(--primary);
+  margin-bottom: 2rem;
+}
+
+.proposal-question {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 3rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .proposal-question {
+    font-size: 1.8rem;
+  }
+}
+
+.nickname-inline {
+  font-family: 'Dancing Script', cursive;
+  color: var(--accent-gold);
+  font-size: 1.3em;
+}
+
+.proposal-buttons {
+  display: flex;
+  gap: 2rem;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  min-height: 80px;
+  position: relative;
+}
+
+.yes-button {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  border: none;
+  padding: 1.25rem 3rem;
+  font-size: 1.3rem;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 8px 30px rgba(225, 29, 72, 0.4);
+  font-family: 'Manrope', sans-serif;
+}
+
+.yes-button:hover {
+  box-shadow: 0 12px 40px rgba(225, 29, 72, 0.5);
+}
+
+.no-button {
+  background: transparent;
+  color: var(--text-muted);
+  border: 2px solid var(--text-muted);
+  padding: 1rem 2rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+}
+
+.no-button:hover {
+  color: var(--primary);
+  border-color: var(--primary);
+}
+
+/* Celebration Page */
+.celebration-page {
+  background: radial-gradient(circle at center, #FFF5F5 0%, var(--bg-cream) 100%);
+}
+
+.celebration-page-content {
+  text-align: center;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.celebration-hearts {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.floating-heart {
+  color: var(--primary);
+}
+
+.celebration-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  color: var(--primary);
+  margin-bottom: 0.5rem;
+}
+
+@media (max-width: 768px) {
+  .celebration-title {
+    font-size: 2.5rem;
+  }
+}
+
+.celebration-names {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--accent-gold);
+  margin-bottom: 1rem;
+}
+
+.celebration-message {
+  font-size: 1.2rem;
+  color: var(--text-main);
+  margin-bottom: 2rem;
+}
+
+/* Countdown Styles */
+.countdown-container {
+  margin: 2rem 0;
+  padding: 2rem;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(225, 29, 72, 0.1);
+}
+
+.countdown-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+}
+
+.countdown-boxes {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.countdown-box {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  min-width: 60px;
+}
+
+.countdown-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  display: block;
+}
+
+.countdown-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.celebration-final {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 2rem;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.4rem;
+  color: var(--text-main);
+}
+
+/* Grain Texture Overlay */
+.valentine-app::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 640px) {
+  .page {
+    padding: 1.5rem;
+  }
+  
+  .letter-paper {
+    padding: 1.5rem;
+  }
+  
+  .proposal-buttons {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .countdown-box {
+    min-width: 55px;
+    padding: 0.6rem 0.8rem;
+  }
+  
+  .countdown-number {
+    font-size: 1.5rem;
+  }
+}

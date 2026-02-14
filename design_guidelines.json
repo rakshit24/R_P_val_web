@@ -1,0 +1,143 @@
+{
+  "project_name": "Rakshit & Prakriti's Valentine Experience",
+  "app_type": "romantic_landing_page",
+  "design_philosophy": {
+    "theme": "Light",
+    "archetype": "Pastel & Soft (with Jewel Accents)",
+    "core_vibe": "Intimate, Playful, Cinematic",
+    "principles": [
+      "Fusion over Imitation: Mix storybook aesthetics with modern interactive web design.",
+      "Emotion First: Every scroll triggers a feeling.",
+      "Content is King: The narrative leads to the 'Yes'.",
+      "Negative Space: Give the love letter breathing room."
+    ]
+  },
+  "typography": {
+    "headings": {
+      "font_family": "Playfair Display, serif",
+      "weight": "700",
+      "style": "Italic options for emphasis",
+      "usage": "Main titles, The Question, Name Reveals"
+    },
+    "body": {
+      "font_family": "Manrope, sans-serif",
+      "weight": "400/500",
+      "usage": "Love letter text, buttons, captions"
+    },
+    "accents": {
+      "font_family": "Dancing Script, cursive",
+      "usage": "Personal notes, 'Lil Negi' nickname highlights"
+    },
+    "imports": [
+      "@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;600&family=Dancing+Script:wght@500;700&display=swap');"
+    ]
+  },
+  "colors": {
+    "palette": {
+      "background": "#FFFAF0",
+      "surface": "#FFFFFF",
+      "primary": "#E11D48",
+      "primary_dark": "#9F1239",
+      "text_main": "#4A0404",
+      "text_muted": "#885555",
+      "accent_gold": "#D4AF37",
+      "success": "#10B981",
+      "error": "#EF4444"
+    },
+    "gradients": {
+      "hero_overlay": "linear-gradient(to bottom, rgba(255,250,240,0) 0%, #FFFAF0 100%)",
+      "heart_glow": "radial-gradient(circle, rgba(225,29,72,0.4) 0%, rgba(255,250,240,0) 70%)"
+    }
+  },
+  "layout_strategy": {
+    "spacing": "Tailwind 'relaxed' scale (p-8, p-12, p-24)",
+    "container_width": "max-w-4xl mx-auto",
+    "grid_system": "Bento Grid for memories, Centralized Focus for Proposal"
+  },
+  "components": {
+    "hero_section": {
+      "type": "Immersive",
+      "elements": [
+        "Parallax background image (sunset couple)",
+        "Animated text reveal: 'For Prakriti...'",
+        "Scroll indicator (animated heart)"
+      ]
+    },
+    "love_letter": {
+      "style": "Paper texture background",
+      "interaction": "Unfold animation on scroll or click",
+      "font": "Manrope (readable) mixed with Dancing Script signatures"
+    },
+    "photo_gallery": {
+      "style": "Scattered Polaroids",
+      "interaction": "Hover to straighten and zoom, drag to rearrange (optional)",
+      "data": [
+        { "url": "https://images.unsplash.com/photo-1658851866325-49fb8b7fbcb2", "caption": "Our Sunset" },
+        { "url": "https://images.unsplash.com/photo-1715614177635-8d1f3917671d", "caption": "Top of the World" },
+        { "url": "https://images.unsplash.com/photo-1691299656349-b3d491f4167e", "caption": "For You" },
+        { "url": "https://images.unsplash.com/photo-1571397948627-021d72b95a2e", "caption": "Dinner Dates" }
+      ]
+    },
+    "proposal_mechanism": {
+      "type": "Rigged Game",
+      "yes_button": {
+        "text": "YES! 💖",
+        "style": "bg-primary text-white rounded-full px-8 py-4 text-xl shadow-lg hover:scale-110 transition-all"
+      },
+      "no_button": {
+        "initial_text": "No",
+        "behavior": "Moves away on hover. If clicked (mobile), it creates a popup saying 'Try again 😉' or shrinks until it disappears.",
+        "text_progression": ["No", "Are you sure?", "Really?", "Prakriti please!", "Don't do this", "Just click Yes!"]
+      }
+    },
+    "celebration_screen": {
+      "trigger": "On YES click",
+      "elements": [
+        "Confetti explosion (canvas-confetti)",
+        "Music toggle (optional)",
+        "Countdown timer to Feb 14th",
+        "Final Message: 'See you on Valentine's Day!'"
+      ]
+    }
+  },
+  "visual_enhancers": {
+    "textures": "Subtle grain overlay (opacity 0.03)",
+    "animations": {
+      "library": "framer-motion",
+      "types": ["FadeInUp", "ScaleIn", "HeartBeat", "FloatingElements"]
+    },
+    "micro_interactions": "Heart trail on cursor move"
+  },
+  "technical_instructions": {
+    "libraries": [
+      "framer-motion",
+      "canvas-confetti",
+      "lucide-react",
+      "date-fns"
+    ],
+    "file_structure_advice": "Create a 'components/proposal' directory for the logic-heavy proposal buttons.",
+    "testing_ids": "Ensure all buttons have data-testid attributes (e.g., 'yes-button', 'no-button')."
+  },
+  "instructions_to_main_agent": "1. Install 'canvas-confetti' and 'framer-motion'. 2. Create the Hero section with the sunset image. 3. Build the Gallery with the provided URLs. 4. Implement the 'Rigged' Yes/No buttons - this is the most important feature. 5. Add the 'Love Letter' section with a placeholder for Rakshit's text. 6. Ensure mobile responsiveness (the 'No' button logic must work on touch - maybe teleport on touchstart).",
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy",
+    "Use glass-morphism effects with backdrop filters (12-24px blur)",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯📚🎭🎬🎪🎉🎊🎁🎀🎂🍰🎈🎨🎰💰💵💳🏦💎🪙💸🤑📊📈📉💹🔢🏆🥇 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these image URLs. Missing categories (especially sponsor logos) = main agent will use placeholder text which is FORBIDDEN",
+    "Prioritize using pre-existing components from src/components/ui when applicable",
+    "Create new components that match the style and conventions of existing components when needed",
+    "Examine existing components to understand the project's component patterns before creating new ones",
+    "Components MUST use named exports (export const ComponentName = ...)",
+    "Pages MUST use default exports (export default function PageName() {...})",
+    "Use 'sonner' for toasts. Sonner component are located in /app/src/components/ui/sonner.tsx"
+  ]
+}
